@@ -2,111 +2,225 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#160f0c">
-<title>MR. MISTER — Bebidas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d0b">
+<title>Mr. Mister | Pizzaria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#160f0c;--surface:#211713;--surface2:#2b1d17;--orange:#f29a45;--cream:#fff4e8;--muted:#b9a79a;--line:rgba(255,235,215,.13)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif}
-header{height:78px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(22,15,12,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
-.brand{font-weight:800;font-size:23px;letter-spacing:-1px}.brand span{color:var(--orange)}.tag{font-size:10px;letter-spacing:4px;color:var(--muted);margin-top:4px}
-.cart-btn{border:1px solid var(--line);background:#2b1c16;color:var(--cream);border-radius:40px;padding:10px 17px;font:700 14px "DM Sans";cursor:pointer}.cart-btn b{display:inline-grid;place-items:center;background:var(--orange);color:#27150b;width:25px;height:25px;border-radius:50%;margin-left:8px}
-.hero{min-height:365px;padding:58px clamp(22px,7vw,100px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 80% 45%,rgba(242,154,69,.2),transparent 42%),linear-gradient(120deg,#1b120e,#261711)}
-.eyebrow{color:var(--orange);letter-spacing:5px;font-size:12px;font-weight:800}.hero h1{font:800 clamp(45px,7vw,78px)/.98 "Playfair Display",serif;letter-spacing:-2px;margin:18px 0}.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:510px}
-.hero-art{height:255px;position:relative;display:grid;place-items:center}.glow{position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(242,154,69,.17);filter:blur(35px);animation:pulse 4s ease-in-out infinite}
-.drinks{position:relative;display:flex;align-items:end;gap:13px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 24px 20px #0008)}
-.can{width:78px;height:174px;border-radius:15px 15px 20px 20px;position:relative;background:linear-gradient(90deg,#a51f18,#ed4932 48%,#a51f18);border:1px solid #ffffff35}
-.can:before{content:"";position:absolute;top:-5px;left:8px;right:8px;height:9px;border-radius:50%;background:linear-gradient(#ddd,#555)}
-.can:after{content:"COLA";position:absolute;top:69px;left:0;right:0;text-align:center;font-weight:800;color:#fff;font-size:15px}
-.can.orange{height:148px;background:linear-gradient(90deg,#bd5510,#ffad35 48%,#bd5510);transform:rotate(8deg)}.can.orange:after{content:"FANTA";font-size:13px}
-.bottle{width:65px;height:205px;border-radius:17px 17px 13px 13px;background:linear-gradient(90deg,#126c38,#31b66a 48%,#0d572e);position:relative;transform:rotate(9deg)}
-.bottle:before{content:"";position:absolute;top:-17px;left:21px;width:24px;height:22px;border-radius:5px 5px 2px 2px;background:#1c8b4b}
-.bottle:after{content:"SPRITE";position:absolute;top:88px;left:0;right:0;text-align:center;font-weight:800;color:white;font-size:12px}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(1deg)}}@keyframes pulse{50%{transform:scale(1.15);opacity:.7}}
-main{max-width:1180px;margin:auto;padding:48px 22px 90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}.section-head h2{font:700 clamp(32px,5vw,48px) "Playfair Display";margin:7px 0}.section-head p{color:var(--muted);margin:0}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.product{background:linear-gradient(145deg,#2a1c16,#1e1511);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s;animation:appear .6s both}
-.product:hover{transform:translateY(-5px);border-color:#f29a4577}
-.photo{height:190px;background:#302019;overflow:hidden;position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.product:hover .photo img{transform:scale(1.06)}
-.photo:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#1e1511)}
-.info{padding:17px 18px 19px}.info h3{font-size:17px;margin:0 0 7px}.detail{font-size:12px;color:var(--muted);min-height:17px}.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px}.price{font-size:19px;font-weight:800;color:#ffc184;white-space:nowrap}
-.add{border:0;border-radius:30px;background:var(--orange);color:#26150c;font:800 13px "DM Sans";padding:11px 15px;cursor:pointer;transition:transform .2s,filter .2s}.add:hover{transform:scale(1.04);filter:brightness(1.08)}
-.note{color:var(--muted);font-size:12px;margin-top:26px;line-height:1.6}
-.cart-panel{position:fixed;right:18px;bottom:18px;width:min(390px,calc(100vw - 36px));max-height:75vh;overflow:auto;background:#241812;border:1px solid #ffffff20;border-radius:22px;padding:20px;z-index:30;box-shadow:0 20px 70px #000b;transform:translateY(120%);transition:transform .35s}
-.cart-panel.open{transform:translateY(0)}.cart-top{display:flex;align-items:center;justify-content:space-between}.cart-top h3{font:700 25px "Playfair Display";margin:0}.close{background:none;border:0;color:var(--cream);font-size:25px;cursor:pointer}
-.cart-list{margin:18px 0}.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.cart-item small{display:block;color:var(--muted);margin-top:3px}.qty{display:flex;align-items:center;gap:9px}.qty button{border:1px solid var(--line);background:#39251b;color:white;border-radius:50%;width:27px;height:27px;cursor:pointer}
-.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:12px 0}.checkout{width:100%;padding:15px;border:0;border-radius:30px;background:#22c76a;color:#082b18;font:800 15px "DM Sans";cursor:pointer}.empty{color:var(--muted);font-size:14px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff4e8;color:#21140d;padding:12px 18px;border-radius:30px;font-weight:700;font-size:13px;z-index:50;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0;padding-top:50px;padding-bottom:25px}.hero-art{height:190px}.drinks{transform:scale(.82)}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo{height:145px}.info{padding:14px}.info h3{font-size:15px}.bottom{align-items:flex-start;flex-direction:column}.add{width:100%}.section-head{display:block}.section-head p{margin-top:8px}}
-@media(max-width:390px){.products{grid-template-columns:1fr}.photo{height:190px}.hero h1{font-size:48px}}
+:root{--bg:#160d0b;--panel:#211411;--panel2:#2b1915;--cream:#fff5e9;--muted:#c2aaa0;--orange:#f49a43;--red:#a62a20;--line:rgba(255,235,215,.13);--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:rgba(22,13,11,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:800;font-size:25px;letter-spacing:-1px}.logo span{color:var(--orange)}
+.logo small{display:block;color:#b99e91;font-size:9px;letter-spacing:4px;font-weight:600;margin-top:3px}
+.links{display:flex;gap:27px;color:#d8c6ba;font-size:13px;font-weight:600}
+.links a:hover{color:var(--orange)}
+.cart-open{border:1px solid var(--line);background:#2b1a15;color:white;border-radius:30px;padding:11px 17px;font-weight:700}
+.cart-open b{background:var(--orange);color:#28140c;border-radius:50%;padding:4px 8px;margin-left:7px}
+.hero{max-width:1180px;margin:auto;min-height:590px;padding:75px 5% 60px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px}
+.eyebrow{color:var(--orange);font-size:11px;letter-spacing:5px;font-weight:800;text-transform:uppercase}
+h1,h2,.serif{font-family:'Playfair Display',serif}
+h1{font-size:clamp(48px,6vw,76px);line-height:1.02;letter-spacing:-2px;margin:20px 0}
+h1 em{color:var(--orange);font-style:normal}
+.hero p{color:#d0bbb0;line-height:1.8;max-width:490px;font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:30px;padding:14px 22px;font-weight:800;transition:.25s}
+.btn-primary{background:var(--orange);color:#26130d;box-shadow:0 9px 28px #f49a4330}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 13px 30px #f49a4350}
+.btn-ghost{border:1px solid var(--line);color:var(--cream);background:transparent}
+.hero-art{position:relative;min-height:420px;display:grid;place-items:center}
+.hero-art:before{content:"";position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,#9c3c1d55,transparent 70%);filter:blur(12px)}
+.hero-art img{position:relative;width:min(100%,520px);height:420px;object-fit:cover;border-radius:48% 48% 24px 24px;box-shadow:0 25px 70px #0008;transform:rotate(2deg)}
+.floating-note{position:absolute;bottom:22px;left:0;background:#fff3e7;color:#2a1710;padding:14px 18px;border-radius:15px;font-weight:800;box-shadow:0 10px 30px #0005}
+.floating-note span{display:block;color:#936044;font-size:11px;font-weight:600;margin-top:3px}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 5%;display:flex;justify-content:center;gap:45px;flex-wrap:wrap;color:#d9c3b7;font-size:12px;font-weight:700;letter-spacing:1px}
+.strip span{color:var(--orange);margin-right:7px}
+section{max-width:1180px;margin:auto;padding:85px 5%}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font-size:clamp(35px,4vw,49px);margin:12px 0}
+.section-head p{color:var(--muted);font-size:14px}
+.category-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tab{background:transparent;border:1px solid var(--line);color:#d9c4b8;border-radius:25px;padding:10px 18px;font-weight:700}
+.tab.active,.tab:hover{background:var(--orange);color:#26130d;border-color:var(--orange)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:linear-gradient(145deg,#2a1915,#1d1210);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#f49a4370;box-shadow:0 18px 35px #0004}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card-body{padding:20px}
+.card h3{font-size:18px;margin-bottom:7px}
+.card p{color:var(--muted);font-size:13px;line-height:1.6;min-height:40px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.price{font-size:20px;font-weight:800;color:#ffb66f}
+.add{background:var(--orange);color:#26130d;border:0;border-radius:24px;padding:10px 16px;font-weight:800}
+.add:hover{filter:brightness(1.1);transform:scale(1.03)}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 auto 34px;max-width:780px}
+.size-box{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:15px;text-align:center}
+.size-box strong{display:block;font-size:18px}.size-box span{display:block;color:var(--muted);font-size:12px;margin:7px 0}.size-box b{color:var(--orange);font-size:20px}
+.flavor-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flavor{background:#211411;border:1px solid var(--line);border-radius:12px;padding:14px}
+.flavor strong{display:block;font-size:13px;margin-bottom:5px}.flavor small{color:#c2aaa0;line-height:1.5;display:block;font-size:11px}
+.flavor.sweet{border-color:#9b5c36}
+.note{text-align:center;color:#a99185;font-size:12px;margin-top:22px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:16px}
+.stars{color:var(--orange);letter-spacing:3px}.review p{color:#d4c0b4;font-size:13px;line-height:1.7;margin:13px 0}.review b{font-size:12px}
+.contact{background:linear-gradient(120deg,#4a2016,#24130f);border:1px solid #f49a4335;border-radius:22px;padding:45px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.contact h2{font-size:36px;margin:10px 0}.contact p{color:#d9c2b6;font-size:14px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:#a99185;font-size:12px}
+.whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:18;background:var(--green);color:#082b15;padding:14px 19px;border-radius:30px;font-weight:800;box-shadow:0 8px 25px #0006}
+.overlay{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:.25s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(430px,100%);background:#1d1210;border-left:1px solid var(--line);padding:25px;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}
+.close{background:none;border:0;color:white;font-size:27px}
+.cart-items{overflow:auto;flex:1;padding:18px 0}
+.cart-item{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.cart-item small{display:block;color:var(--muted);margin-top:5px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:25px;height:25px;border:0;border-radius:50%;background:var(--orange);font-weight:900}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:18px 0}
+.checkout{width:100%;padding:16px;border:0;border-radius:30px;background:var(--green);color:#082b15;font-weight:900}
+.empty{color:var(--muted);text-align:center;padding:45px 10px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translate(-50%,20px);opacity:0;background:#fff3e7;color:#28160f;padding:12px 18px;border-radius:30px;z-index:60;font-weight:700;font-size:13px;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:55px;text-align:center}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:330px}.hero-art img{height:320px;width:min(100%,430px)}.floating-note{left:4%}.menu-grid{grid-template-columns:repeat(2,1fr)}.flavor-list{grid-template-columns:repeat(2,1fr)}.reviews{grid-template-columns:1fr}.contact{display:block;text-align:center}.contact .btn{margin-top:20px}}
+@media(max-width:560px){.nav{padding:13px 5%}.logo{font-size:21px}.cart-open{padding:9px 12px;font-size:12px}.hero{min-height:auto;padding-bottom:45px}h1{font-size:49px}.hero-art{min-height:280px}.hero-art img{height:270px}.strip{gap:15px;font-size:10px}section{padding:65px 5%}.menu-grid{grid-template-columns:1fr}.card img{height:210px}.sizes{gap:7px}.size-box{padding:14px 7px}.size-box strong{font-size:14px}.size-box b{font-size:17px}.flavor-list{grid-template-columns:1fr 1fr}.contact{padding:30px 20px}.contact h2{font-size:30px}}
 </style>
 </head>
 <body>
 <header>
-  <div><div class="brand">MR. MISTER<span>.</span></div><div class="tag">PIZZARIA · DESDE SEMPRE</div></div>
-  <button class="cart-btn" onclick="toggleCart()">🛒 Carrinho <b id="cartCount">0</b></button>
+  <nav class="nav">
+    <a class="logo" href="#">MR. MISTER<span>.</span><small>PIZZARIA · DESDE SEMPRE</small></a>
+    <div class="links"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#sabores">Sabores</a><a href="#avaliacoes">Avaliações</a></div>
+    <button class="cart-open" onclick="openCart()">🛒 Carrinho <b id="cart-count">0</b></button>
+  </nav>
 </header>
-<section class="hero">
-  <div><div class="eyebrow">PRA ACOMPANHAR SEU PEDIDO</div><h1>Uma bebida<br>bem gelada.</h1><p>Escolha sua bebida favorita e adicione ao pedido. Simples, rápido e do seu jeito.</p></div>
-  <div class="hero-art" aria-hidden="true"><div class="glow"></div><div class="drinks"><div class="can"></div><div class="can orange"></div><div class="bottle"></div></div></div>
-</section>
+
 <main>
-  <div class="section-head"><div><div class="eyebrow">CARDÁPIO</div><h2>Bebidas</h2><p>Escolha e adicione ao carrinho.</p></div></div>
-  <section class="products" id="products"></section>
-  <p class="note">Os produtos e valores foram organizados conforme as imagens de referência enviadas. Disponibilidade e preços podem ser confirmados diretamente com a pizzaria.</p>
+<section class="hero" id="inicio">
+  <div>
+    <div class="eyebrow">Uma experiência que dá água na boca</div>
+    <h1>O sabor que<br>reúne <em>todo mundo.</em></h1>
+    <p>Da primeira fatia até a última, cada pizza é feita para transformar qualquer momento em uma boa lembrança. Escolha seus sabores e peça sem complicação.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#cardapio">Ver cardápio ↗</a><a class="btn btn-ghost" href="#sabores">Conhecer sabores</a></div>
+  </div>
+  <div class="hero-art">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85" alt="Pizza artesanal ilustrativa" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85'">
+    <div class="floating-note">🍕 Feita para compartilhar<span>Seu momento merece uma boa pizza</span></div>
+  </div>
+</section>
+<div class="strip"><div><span>✦</span> SABOR DE VERDADE</div><div><span>✦</span> PEÇA PELO WHATSAPP</div><div><span>✦</span> ESCOLHA SEUS SABORES</div></div>
+
+<section id="cardapio">
+  <div class="section-head"><div class="eyebrow">Escolha seu tamanho</div><h2>Monte seu pedido</h2><p>Selecione o tamanho, escolha os sabores e adicione ao carrinho.</p></div>
+  <div class="sizes">
+    <div class="size-box"><strong>Grande</strong><span>Até 2 sabores · 8 fatias</span><b>R$ 50,00</b></div>
+    <div class="size-box"><strong>Broto</strong><span>Até 2 sabores · 4 fatias</span><b>R$ 40,00</b></div>
+    <div class="size-box"><strong>Trem Gigante</strong><span>Até 4 sabores · 24 fatias</span><b>R$ 180,00</b></div>
+  </div>
+  <div class="section-head"><div class="eyebrow">Para começar</div><h2>Pizzas salgadas</h2><p>Escolha uma opção para adicionar ao carrinho.</p></div>
+  <div class="menu-grid" id="pizza-cards"></div>
+  <p class="note">Os valores dos tamanhos seguem a referência enviada. Os sabores são opções do cardápio recebido.</p>
+</section>
+
+<section id="sabores">
+  <div class="section-head"><div class="eyebrow">Um sabor para cada vontade</div><h2>Todos os sabores</h2><p>Escolha seus favoritos para montar sua pizza.</p></div>
+  <div class="category-tabs"><button class="tab active" onclick="filterFlavors('all',this)">Todos</button><button class="tab" onclick="filterFlavors('classic',this)">Salgadas</button><button class="tab" onclick="filterFlavors('sweet',this)">Pizzas doces</button></div>
+  <div class="flavor-list" id="flavor-list"></div>
+</section>
+
+<section id="avaliacoes">
+  <div class="section-head"><div class="eyebrow">Quem prova, recomenda</div><h2>Experiências deliciosas</h2><p>Espaço reservado para avaliações reais dos clientes.</p></div>
+  <div class="reviews">
+    <article class="review"><div class="stars">★★★★★</div><p>“A pizza estava deliciosa e chegou muito bem. Com certeza pediria novamente!”</p><b>Cliente da Mr. Mister</b></article>
+    <article class="review"><div class="stars">★★★★★</div><p>“Massa saborosa, recheio caprichado e ótimo atendimento.”</p><b>Cliente da Mr. Mister</b></article>
+    <article class="review"><div class="stars">★★★★★</div><p>“Uma ótima opção para dividir com a família. Recomendo!”</p><b>Cliente da Mr. Mister</b></article>
+  </div>
+  <p class="note">Depoimentos ilustrativos: substitua por avaliações autorizadas de clientes reais.</p>
+</section>
+
+<section>
+  <div class="contact"><div><div class="eyebrow">Bateu a fome?</div><h2>Seu próximo pedido começa aqui.</h2><p>Monte seu carrinho e finalize diretamente pelo WhatsApp da pizzaria.</p></div><button class="btn btn-primary" onclick="openCart()">Fazer meu pedido ↗</button></div>
+</section>
 </main>
-<aside class="cart-panel" id="cartPanel">
-  <div class="cart-top"><h3>Seu pedido</h3><button class="close" onclick="toggleCart()" aria-label="Fechar">×</button></div>
-  <div class="cart-list" id="cartList"></div>
-  <div class="total"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
-  <button class="checkout" onclick="sendWhatsApp()">Finalizar pelo WhatsApp</button>
+<footer>MR. MISTER PIZZARIA · Feito com carinho, fatia por fatia.</footer>
+<a class="whatsapp-float" href="#" onclick="openCart();return false">WhatsApp ↗</a>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><div><div class="eyebrow">Seu pedido</div><h2 class="serif">Carrinho</h2></div><button class="close" onclick="closeCart()">×</button></div>
+  <div class="cart-items" id="cart-items"><div class="empty">Seu carrinho está vazio.<br>Escolha uma pizza para começar 🍕</div></div>
+  <div class="total"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+  <button class="checkout" onclick="checkout()">Finalizar pelo WhatsApp</button>
+  <p class="note">O pedido será enviado para confirmação pelo WhatsApp.</p>
 </aside>
 <div class="toast" id="toast">Adicionado ao carrinho!</div>
+
 <script>
-const WHATSAPP_NUMBER = "5511999999999"; // Troque pelo WhatsApp real da pizzaria, com DDI e DDD.
-const products = [
- {name:"Coca-Cola 2 litros",price:16.00,detail:"Garrafa 2 L",img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=85"},
- {name:"Fanta Laranja 2 litros",price:14.00,detail:"Garrafa 2 L",img:"https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=900&q=85"},
- {name:"Dolly Guaraná 2 litros",price:8.00,detail:"Garrafa 2 L",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=900&q=85"},
- {name:"Fanta Uva 2 litros",price:14.00,detail:"Garrafa 2 L",img:"https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=900&q=85"},
- {name:"Guaraná Antarctica 2 litros",price:14.00,detail:"Garrafa 2 L",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=900&q=85"},
- {name:"Sprite 2 litros",price:14.00,detail:"Garrafa 2 L",img:"https://images.unsplash.com/photo-1625772299848-391b6aefc9db?auto=format&fit=crop&w=900&q=85"},
- {name:"Coca-Cola lata",price:6.99,detail:"Lata 350 ml",img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=85"},
- {name:"Coca-Cola Zero lata",price:6.99,detail:"Lata 350 ml",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=900&q=85"},
- {name:"Coca-Cola Zero 1 litro",price:10.00,detail:"Garrafa 1 L",img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=85"},
- {name:"Coca-Cola 1 litro",price:10.00,detail:"Garrafa 1 L",img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=85"},
- {name:"Coca-Cola 600 ml",price:8.00,detail:"Garrafa 600 ml",img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=900&q=85"},
- {name:"Skol lata",price:7.00,detail:"Lata 350 ml",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=900&q=85"},
- {name:"Sukita Laranja",price:11.00,detail:"Conforme cardápio",img:"https://images.unsplash.com/photo-1624517452488-04869289c4ca?auto=format&fit=crop&w=900&q=85"},
- {name:"Suco sabor",price:10.00,detail:"Suco 1 litro",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=900&q=85"},
- {name:"Sprite",price:14.00,detail:"Conforme cardápio",img:"https://images.unsplash.com/photo-1625772299848-391b6aefc9db?auto=format&fit=crop&w=900&q=85"}
+/* IMPORTANTE: troque pelo WhatsApp oficial da pizzaria, com DDI 55 + DDD + número. */
+const WHATSAPP_NUMBER = "55DDDNUMERO";
+
+const flavors = [
+["01","Alho","Mussarela e alho"],["02","Aliche","Aliche, tomate e parmesão"],["03","Atum","Atum com cebola"],["04","Bacon","Mussarela e bacon"],["05","Baiacatu","Calabresa moída, cebola e catupiry"],["06","Baiana Picante","Calabresa moída, ovos, cebola e pimenta"],["07","Batata Palha","Mussarela e batata palha"],["08","Bauru","Mussarela, presunto e tomate"],["09","Beija Flor","Presunto, jambinho, catupiry e tomate"],["10","Brasileira","Atum, camarão e mussarela"],["11","Brócolis","Brócolis e mussarela"],["12","C’Pizz","Mussarela, camarão e bacon"],["13","Caipira","Frango, milho verde e catupiry"],["14","Calabresa","Calabresa com cebola"],["15","Camarão","Camarão e mussarela"],["16","Carne Seca","Carne seca temperada e mussarela"],["17","Catupiry","Catupiry"],["18","Champignon","Mussarela e champignon"],["19","Cheddar","Presunto e cheddar"],["20","Cinco Queijos","Mussarela, catupiry, parmesão, provolone e gorgonzola"],["21","Cortesia","Presunto, mussarela e bacon"],["22","D’Pizza","Provolone, catupiry e bacon"],["23","Do Chefe","Mussarela, bacon, ovo e milho"],["24","Dois Queijos","Catupiry e mussarela"],["25","Dólar","Ervilha, cebola, mussarela, bacon e tomate"],["26","Escarola","Escarola e mussarela"],["27","Especial da Casa","Escolha 5 ingredientes"],["28","Estelita","Frango, milho, catupiry e mussarela"],["29","Francesa","Mussarela e calabresa"],["30","Frango c/ Cheddar","Frango com cheddar"],["31","Frango c/ Catupiry","Frango com catupiry"],["32","Frango c/ Mussarela","Frango com mussarela"],["33","Ferrari","Mussarela, salame, champignon e molho rosé"],["34","Higienópolis","Champignon, palmito, mussarela e bacon"],["35","Jardineira","Mussarela, milho, palmito e ervilha"],["36","Lombinho","Lombinho e mussarela"],["37","Lombo","Lombo e cebola"],["38","Lotos","Lombo, palmito, presunto e molho rosé"],["39","Light","Mussarela, milho, ervilha, brócolis e bacon"],["40","Marguerita","Mussarela, manjericão e tomate"],["41","Mc Laren","Provolone, catupiry, lombo e bacon"],["42","Mexicana","Milho, bacon e calabresa"],["43","Milho c/ Catupiry","Milho com catupiry"],["44","Milho c/ Mussarela","Milho com mussarela"],["45","Moda da Casa","Presunto, lombo, mussarela, bacon e alho"],["46","Mussarela","Mussarela"],["47","Napolitana","Mussarela, parmesão e tomate"],["48","Pacaembu","Presunto, ovo, palmito, milho, atum e mussarela"],["49","Palmito","Mussarela e palmito"],["50","Pepperoni","Pepperoni com mussarela"],["51","Peruana","Atum e catupiry"],["52","Portela","Presunto, palmito, ovos e catupiry"],["53","Pomodoro","Bastante molho, tomate e queijo parmesão"],["54","Portuguesa","Presunto, cebola, ovo e mussarela"],["55","Portuguesa 2","Presunto, cebola, ovo, palmito, ervilha e mussarela"],["56","4 Queijos","Mussarela, parmesão, catupiry e provolone"],["57","Roma","Atum e mussarela"],["58","Romana","Mussarela, aliche, tomate e parmesão"],["59","Rúcula","Mussarela, rúcula e tomate seco"],["60","Siciliana","Presunto, bacon, cebola, champignon e mussarela"],["61","Tomate c/ Catupiry","Tomate com catupiry"],["62","Tomate Seco","Mussarela e tomate seco"],["63","Toscana","Mussarela e calabresa moída"],["64","Três Queijos","Mussarela, catupiry e parmesão ralado"],["65","Williams","Calabresa, lombo, mussarela e bacon"],
+["66","Brigadeiro","Chocolate e granulado","sweet"],["67","Prestígio","Chocolate com coco","sweet"],["68","Romeu e Julieta","Mussarela e goiabada","sweet"]
+];
+
+const pizzaSizes = [
+{name:"Pizza Grande",detail:"Até 2 sabores · 8 fatias",price:50},
+{name:"Pizza Broto",detail:"Até 2 sabores · 4 fatias",price:40},
+{name:"Trem Gigante",detail:"Até 4 sabores · 24 fatias",price:180}
 ];
 let cart=[];
-const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function renderProducts(){
- document.getElementById("products").innerHTML=products.map((p,i)=>`<article class="product" style="animation-delay:${i*35}ms"><div class="photo"><img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="info"><h3>${p.name}</h3><div class="detail">${p.detail}</div><div class="bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${i})">Adicionar +</button></div></div></article>`).join("");
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function renderCards(){
+ const el=document.getElementById('pizza-cards');
+ const picks=[["Pizza Grande","Até 2 sabores · 8 fatias",50,"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85"],["Pizza Broto","Até 2 sabores · 4 fatias",40,"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85"],["Trem Gigante","Até 4 sabores · 24 fatias",180,"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85"]];
+ el.innerHTML=picks.map((p,i)=>`<article class="card"><img src="${p[3]}" alt="${p[0]} ilustrativa" loading="lazy"><div class="card-body"><h3>${p[0]}</h3><p>${p[1]}. Escolha os sabores na próxima etapa do pedido.</p><div class="price-row"><span class="price">${money(p[2])}</span><button class="add" onclick="addPizza(${i})">Adicionar +</button></div></div></article>`).join('');
 }
-function addToCart(i){const found=cart.find(x=>x.i===i);if(found)found.q++;else cart.push({i,q:1});renderCart();const t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1300)}
-function renderCart(){
- const count=cart.reduce((s,x)=>s+x.q,0),total=cart.reduce((s,x)=>s+products[x.i].price*x.q,0);
- document.getElementById("cartCount").textContent=count;document.getElementById("cartTotal").textContent=money(total);
- document.getElementById("cartList").innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><div>${products[x.i].name}<small>${money(products[x.i].price)} cada</small></div><div class="qty"><button onclick="changeQty(${x.i},-1)">−</button><b>${x.q}</b><button onclick="changeQty(${x.i},1)">+</button></div></div>`).join(""):'<p class="empty">Seu carrinho está vazio. Adicione uma bebida para começar.</p>';
+function renderFlavors(filter='all'){
+ const list=document.getElementById('flavor-list');
+ list.innerHTML=flavors.filter(f=>filter==='all'||(filter==='sweet'?f[3]==='sweet':f[3]!=='sweet')).map(f=>`<div class="flavor ${f[3]==='sweet'?'sweet':''}"><strong>${f[0]} · ${f[1]}</strong><small>${f[2]}</small></div>`).join('');
 }
-function changeQty(i,d){const x=cart.find(y=>y.i===i);if(!x)return;x.q+=d;if(x.q<=0)cart=cart.filter(y=>y.i!==i);renderCart()}
-function toggleCart(){document.getElementById("cartPanel").classList.toggle("open")}
-function sendWhatsApp(){
- if(!cart.length){alert("Adicione pelo menos uma bebida ao carrinho.");return}
- if(WHATSAPP_NUMBER==="5511999999999"){alert("Antes de publicar, coloque o número verdadeiro da pizzaria na variável WHATSAPP_NUMBER, no final do código.");return}
- const lines=cart.map(x=>`${x.q}x ${products[x.i].name} — ${money(products[x.i].price*x.q)}`);
- const total=cart.reduce((s,x)=>s+products[x.i].price*x.q,0);
- const msg=`Olá! Quero fazer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${money(total)}`;
- window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
+function filterFlavors(f,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderFlavors(f)}
+function addPizza(i){
+ const p=pizzaSizes[i];
+ const max=i===2?4:2;
+ const available=flavors.filter(f=>f[3]!=='sweet').map(f=>f[1]);
+ let choices=prompt(`Qual(is) sabor(es) deseja na ${p.name}?\nDigite até ${max} sabor(es), separados por vírgula.\n\nExemplos: Calabresa, Mussarela`);
+ if(choices===null)return;
+ choices=choices.split(',').map(x=>x.trim()).filter(Boolean);
+ if(!choices.length){showToast('Digite pelo menos um sabor.');return}
+ if(choices.length>max){showToast(`Esse tamanho aceita até ${max} sabor(es).`);return}
+ cart.push({id:Date.now()+Math.random(),name:p.name,detail:choices.join(' / '),price:p.price,qty:1});
+ updateCart();showToast('Pizza adicionada ao carrinho!');
 }
-renderProducts();renderCart();
+function updateCart(){
+ document.getElementById('cart-count').textContent=cart.reduce((a,x)=>a+x.qty,0);
+ const el=document.getElementById('cart-items');
+ if(!cart.length){el.innerHTML='<div class="empty">Seu carrinho está vazio.<br>Escolha uma pizza para começar 🍕</div>'}
+ else el.innerHTML=cart.map(x=>`<div class="cart-item"><div><b>${x.name}</b><small>${x.detail}</small><small>${money(x.price)} cada</small></div><div class="qty"><button onclick="changeQty('${x.id}',-1)">−</button><b>${x.qty}</b><button onclick="changeQty('${x.id}',1)">+</button></div></div>`).join('');
+ const total=cart.reduce((a,x)=>a+x.price*x.qty,0);
+ document.getElementById('cart-total').textContent=money(total);
+}
+function changeQty(id,d){const item=cart.find(x=>String(x.id)===String(id));if(!item)return;item.qty+=d;if(item.qty<=0)cart=cart.filter(x=>x!==item);updateCart()}
+function openCart(){document.getElementById('overlay').classList.add('show');document.getElementById('drawer').classList.add('show')}
+function closeCart(){document.getElementById('overlay').classList.remove('show');document.getElementById('drawer').classList.remove('show')}
+function checkout(){
+ if(!cart.length){showToast('Adicione uma pizza antes de finalizar.');return}
+ if(WHATSAPP_NUMBER.includes('DDD')){alert('Antes de publicar, coloque o número do WhatsApp da pizzaria no código, na variável WHATSAPP_NUMBER.');return}
+ const lines=cart.map(x=>`• ${x.qty}x ${x.name} — ${x.detail} (${money(x.price*x.qty)})`);
+ const total=cart.reduce((a,x)=>a+x.price*x.qty,0);
+ const msg=`Olá! Gostaria de fazer este pedido:\n\n${lines.join('\n')}\n\n*Total: ${money(total)}*\n\nPode confirmar, por favor?`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+let toastTimer;function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+renderCards();renderFlavors();updateCart();
 </script>
 </body>
-</html>
+  </html>
