@@ -97,7 +97,7 @@ footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:
 <header>
   <nav class="nav">
     <a class="logo" href="#">MR. MISTER<span>.</span><small>PIZZARIA · DESDE SEMPRE</small></a>
-    <div class="links"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#sabores">Sabores</a><a href="#avaliacoes">Avaliações</a></div>
+    <div class="links"><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#cardapio">Sabores</a><a href="#avaliacoes">Avaliações</a></div>
     <button class="cart-open" onclick="openCart()">🛒 Carrinho <b id="cart-count">0</b></button>
   </nav>
 </header>
@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:
     <div class="eyebrow">Uma experiência que dá água na boca</div>
     <h1>O sabor que<br>reúne <em>todo mundo.</em></h1>
     <p>Da primeira fatia até a última, cada pizza é feita para transformar qualquer momento em uma boa lembrança. Escolha seus sabores e peça sem complicação.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="#cardapio">Ver cardápio ↗</a><a class="btn btn-ghost" href="#sabores">Conhecer sabores</a></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="#cardapio">Ver cardápio ↗</a><a class="btn btn-ghost" href="#cardapio">Conhecer sabores</a></div>
   </div>
   <div class="hero-art">
     <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85" alt="Pizza artesanal ilustrativa" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85'">
@@ -118,27 +118,42 @@ footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:
 <div class="strip"><div><span>✦</span> SABOR DE VERDADE</div><div><span>✦</span> PEÇA PELO WHATSAPP</div><div><span>✦</span> ESCOLHA SEUS SABORES</div></div>
 
 <section id="cardapio">
-  <div class="section-head"><div class="eyebrow">Escolha seu tamanho</div><h2>Monte seu pedido</h2><p>Selecione o tamanho, escolha os sabores e adicione ao carrinho.</p></div>
-  <div class="sizes">
-    <button type="button" class="size-box selected" onclick="selectSize(0)"><strong>Grande</strong><span>Até 2 sabores · 8 fatias</span><b>R$ 50,00</b></button>
-    <button type="button" class="size-box" onclick="selectSize(1)"><strong>Broto</strong><span>Até 2 sabores · 4 fatias</span><b>R$ 40,00</b></button>
-    <button type="button" class="size-box" onclick="selectSize(2)"><strong>Trem Gigante</strong><span>Até 4 sabores · 24 fatias</span><b>R$ 180,00</b></button>
+  <div class="section-head">
+    <div class="eyebrow">Monte do seu jeito</div>
+    <h2>Escolha os sabores</h2>
+    <p>Primeiro selecione os sabores que deseja. Depois escolha o tamanho da sua pizza.</p>
   </div>
-  <div class="section-head"><div class="eyebrow">Para começar</div><h2>Pizzas salgadas</h2><p>Escolha uma opção para adicionar ao carrinho.</p></div>
-  <div class="menu-grid" id="pizza-cards"></div>
-  <p class="note">Os valores dos tamanhos seguem a referência enviada. Os sabores são opções do cardápio recebido.</p>
-</section>
-
-<section id="sabores">
-  <div class="section-head"><div class="eyebrow">Um sabor para cada vontade</div><h2>Todos os sabores</h2><p>Escolha seus favoritos para montar sua pizza.</p></div>
-  <div class="category-tabs"><button class="tab active" onclick="filterFlavors('all',this)">Todos</button><button class="tab" onclick="filterFlavors('classic',this)">Salgadas</button><button class="tab" onclick="filterFlavors('sweet',this)">Doces</button></div>
+  <div class="category-tabs">
+    <button class="tab active" onclick="filterFlavors('all',this)">Todos</button>
+    <button class="tab" onclick="filterFlavors('classic',this)">Salgadas</button>
+    <button class="tab" onclick="filterFlavors('sweet',this)">Doces</button>
+  </div>
   <div class="flavor-list" id="flavor-list"></div>
+
+  <div class="section-head" style="margin-top:48px">
+    <div class="eyebrow">Segundo passo</div>
+    <h2>Agora escolha o tamanho</h2>
+    <p>O tamanho define quantos sabores cabem na pizza.</p>
+  </div>
+  <div class="sizes">
+    <button type="button" class="size-box" onclick="selectSize(0)">
+      <strong>Grande</strong><span>Até 2 sabores · 8 fatias</span><b>R$ 50,00</b>
+    </button>
+    <button type="button" class="size-box" onclick="selectSize(1)">
+      <strong>Broto</strong><span>Até 2 sabores · 4 fatias</span><b>R$ 40,00</b>
+    </button>
+    <button type="button" class="size-box" onclick="selectSize(2)">
+      <strong>Trem Gigante</strong><span>Até 4 sabores · 24 fatias</span><b>R$ 180,00</b>
+    </button>
+  </div>
+
   <div class="build-order">
-    <strong id="selection-title">Monte sua pizza Grande</strong>
-    <span id="selection-help">Toque nos sabores acima para selecionar até 2 opções.</span>
+    <strong id="selection-title">1º escolha os sabores</strong>
+    <span id="selection-help">Você pode selecionar até 4 sabores. Depois escolha o tamanho.</span>
     <div class="selected-count" id="selected-count">0 sabores selecionados</div>
     <button class="add selected-add" type="button" onclick="addSelectedPizza()">Adicionar pizza ao carrinho</button>
   </div>
+  <p class="note">Grande e Broto aceitam até 2 sabores. Trem Gigante aceita até 4 sabores.</p>
 </section>
 
 <section id="avaliacoes">
@@ -184,24 +199,27 @@ const pizzaSizes = [
 ];
 let cart=[];
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-let selectedSizeIndex=0;
+let selectedSizeIndex=null;
 let selectedFlavors=[];
 
 function selectSize(i){
- selectedSizeIndex=i;
+ if(!selectedFlavors.length){
+   showToast('Primeiro selecione pelo menos um sabor.');
+   return;
+ }
  const max=i===2?4:2;
+ if(selectedFlavors.length>max){
+   showToast(`Esse tamanho aceita até ${max} sabores. Desmarque ${selectedFlavors.length-max} sabor(es) primeiro.`);
+   return;
+ }
+ selectedSizeIndex=i;
  document.querySelectorAll('.size-box').forEach((el,index)=>el.classList.toggle('selected',index===i));
- document.getElementById('selection-title').textContent=`Monte sua ${pizzaSizes[i].name}`;
- document.getElementById('selection-help').textContent=`Toque nos sabores acima para selecionar até ${max} opções.`;
- if(selectedFlavors.length>max) selectedFlavors=selectedFlavors.slice(0,max);
- renderFlavors(currentFlavorFilter);
+ document.getElementById('selection-title').textContent=`${pizzaSizes[i].name} selecionada`;
+ document.getElementById('selection-help').textContent=`Você escolheu ${selectedFlavors.length} sabor(es). Pode adicionar ao carrinho.`;
  updateSelection();
 }
-function renderCards(){
- const el=document.getElementById('pizza-cards');
- const picks=[["Pizza Grande","Até 2 sabores · 8 fatias",50,"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85"],["Pizza Broto","Até 2 sabores · 4 fatias",40,"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85"],["Trem Gigante","Até 4 sabores · 24 fatias",180,"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85"]];
- el.innerHTML=picks.map((p,i)=>`<article class="card"><img src="${p[3]}" alt="${p[0]} ilustrativa" loading="lazy"><div class="card-body"><h3>${p[0]}</h3><p>${p[1]}. Toque para escolher os sabores.</p><div class="price-row"><span class="price">${money(p[2])}</span><button class="add" onclick="selectSize(${i});document.getElementById('sabores').scrollIntoView({behavior:'smooth'})">Escolher sabores ↗</button></div></div></article>`).join('');
-}
+function renderCards(){}
+
 let currentFlavorFilter='all';
 function renderFlavors(filter='all'){
  currentFlavorFilter=filter;
@@ -212,12 +230,17 @@ function renderFlavors(filter='all'){
  }).join('');
 }
 function toggleFlavor(name){
- const max=selectedSizeIndex===2?4:2;
- if(selectedFlavors.includes(name)) selectedFlavors=selectedFlavors.filter(x=>x!==name);
- else{
-   if(selectedFlavors.length>=max){showToast(`Esse tamanho aceita até ${max} sabores.`);return}
+ const max=selectedSizeIndex===null?4:(selectedSizeIndex===2?4:2);
+ if(selectedFlavors.includes(name)){
+   selectedFlavors=selectedFlavors.filter(x=>x!==name);
+ } else {
+   if(selectedFlavors.length>=max){
+     showToast(`Você pode selecionar até ${max} sabores${selectedSizeIndex===null?' antes de escolher o tamanho':''}.`);
+     return;
+   }
    selectedFlavors.push(name);
  }
+ // If a selected flavor is removed, the chosen size stays selected.
  renderFlavors(currentFlavorFilter);
  updateSelection();
 }
@@ -225,14 +248,34 @@ function filterFlavors(f,btn){document.querySelectorAll('.tab').forEach(x=>x.cla
 function updateSelection(){
  const count=selectedFlavors.length;
  document.getElementById('selected-count').textContent=`${count} ${count===1?'sabor selecionado':'sabores selecionados'}`;
+ if(selectedSizeIndex===null){
+   document.getElementById('selection-title').textContent=count?'2º escolha o tamanho da pizza':'1º escolha os sabores';
+   document.getElementById('selection-help').textContent=count
+     ? `Sabores escolhidos: ${selectedFlavors.join(', ')}. Agora selecione Grande, Broto ou Trem Gigante.`
+     : 'Você pode selecionar até 4 sabores. Depois escolha o tamanho.';
+ }
 }
 function addSelectedPizza(){
- if(!selectedFlavors.length){showToast('Toque em pelo menos um sabor para selecionar.');return}
+ if(!selectedFlavors.length){
+   showToast('Primeiro selecione pelo menos um sabor.');
+   return;
+ }
+ if(selectedSizeIndex===null){
+   showToast('Agora escolha o tamanho da pizza.');
+   document.querySelector('.sizes').scrollIntoView({behavior:'smooth',block:'center'});
+   return;
+ }
  const p=pizzaSizes[selectedSizeIndex];
  cart.push({id:Date.now()+Math.random(),name:p.name,detail:selectedFlavors.join(' / '),price:p.price,qty:1});
- updateCart();showToast('Pizza adicionada ao carrinho!');
+ updateCart();
+ showToast('Pizza adicionada ao carrinho!');
  selectedFlavors=[];
- renderFlavors(currentFlavorFilter);updateSelection();
+ selectedSizeIndex=null;
+ document.querySelectorAll('.size-box').forEach(el=>el.classList.remove('selected'));
+ document.getElementById('selection-title').textContent='1º escolha os sabores';
+ document.getElementById('selection-help').textContent='Você pode selecionar até 4 sabores. Depois escolha o tamanho.';
+ renderFlavors(currentFlavorFilter);
+ updateSelection();
  openCart();
 }
 function updateCart(){
@@ -255,7 +298,7 @@ function checkout(){
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 let toastTimer;function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
-renderCards();renderFlavors();updateCart();updateSelection();
+renderFlavors();updateCart();updateSelection();
 </script>
 </body>
-  </html>
+</html>
