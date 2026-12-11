@@ -60,12 +60,12 @@ section{max-width:1180px;margin:auto;padding:85px 5%}
 .add{background:var(--orange);color:#26130d;border:0;border-radius:24px;padding:10px 16px;font-weight:800}
 .add:hover{filter:brightness(1.1);transform:scale(1.03)}
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 auto 34px;max-width:780px}
-.size-box{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:15px;text-align:center}
+.size-box{width:100%;font-family:inherit;color:var(--cream);background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:15px;text-align:center;cursor:pointer;transition:.2s}.size-box:hover,.size-box.selected{border-color:var(--orange);background:#382017;transform:translateY(-2px);box-shadow:0 8px 24px #0003}
 .size-box strong{display:block;font-size:18px}.size-box span{display:block;color:var(--muted);font-size:12px;margin:7px 0}.size-box b{color:var(--orange);font-size:20px}
 .flavor-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.flavor{background:#211411;border:1px solid var(--line);border-radius:12px;padding:14px}
+.flavor{background:#211411;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:.2s;user-select:none}.flavor:hover{border-color:#f49a4380;transform:translateY(-2px)}.flavor.selected{border-color:var(--orange);background:#432519;box-shadow:inset 0 0 0 1px var(--orange)}.flavor.selected:after{content:"✓ Selecionado";display:block;color:var(--orange);font-size:11px;font-weight:800;margin-top:9px}
 .flavor strong{display:block;font-size:13px;margin-bottom:5px}.flavor small{color:#c2aaa0;line-height:1.5;display:block;font-size:11px}
-.flavor.sweet{border-color:#9b5c36}
+.flavor.sweet{border-color:#9b5c36}.build-order{max-width:620px;margin:28px auto 0;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;text-align:center}.build-order strong,.build-order span{display:block}.build-order strong{font-size:19px}.build-order span{color:var(--muted);font-size:13px;margin-top:7px}.selected-count{color:var(--orange)!important;font-weight:800;margin:15px 0!important}.selected-add{width:100%;padding:14px}
 .note{text-align:center;color:#a99185;font-size:12px;margin-top:22px}
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .review{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:16px}
@@ -120,9 +120,9 @@ footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:
 <section id="cardapio">
   <div class="section-head"><div class="eyebrow">Escolha seu tamanho</div><h2>Monte seu pedido</h2><p>Selecione o tamanho, escolha os sabores e adicione ao carrinho.</p></div>
   <div class="sizes">
-    <div class="size-box"><strong>Grande</strong><span>Até 2 sabores · 8 fatias</span><b>R$ 50,00</b></div>
-    <div class="size-box"><strong>Broto</strong><span>Até 2 sabores · 4 fatias</span><b>R$ 40,00</b></div>
-    <div class="size-box"><strong>Trem Gigante</strong><span>Até 4 sabores · 24 fatias</span><b>R$ 180,00</b></div>
+    <button type="button" class="size-box selected" onclick="selectSize(0)"><strong>Grande</strong><span>Até 2 sabores · 8 fatias</span><b>R$ 50,00</b></button>
+    <button type="button" class="size-box" onclick="selectSize(1)"><strong>Broto</strong><span>Até 2 sabores · 4 fatias</span><b>R$ 40,00</b></button>
+    <button type="button" class="size-box" onclick="selectSize(2)"><strong>Trem Gigante</strong><span>Até 4 sabores · 24 fatias</span><b>R$ 180,00</b></button>
   </div>
   <div class="section-head"><div class="eyebrow">Para começar</div><h2>Pizzas salgadas</h2><p>Escolha uma opção para adicionar ao carrinho.</p></div>
   <div class="menu-grid" id="pizza-cards"></div>
@@ -131,8 +131,14 @@ footer{border-top:1px solid var(--line);padding:28px 5%;text-align:center;color:
 
 <section id="sabores">
   <div class="section-head"><div class="eyebrow">Um sabor para cada vontade</div><h2>Todos os sabores</h2><p>Escolha seus favoritos para montar sua pizza.</p></div>
-  <div class="category-tabs"><button class="tab active" onclick="filterFlavors('all',this)">Todos</button><button class="tab" onclick="filterFlavors('classic',this)">Salgadas</button><button class="tab" onclick="filterFlavors('sweet',this)">Pizzas doces</button></div>
+  <div class="category-tabs"><button class="tab active" onclick="filterFlavors('all',this)">Todos</button><button class="tab" onclick="filterFlavors('classic',this)">Salgadas</button><button class="tab" onclick="filterFlavors('sweet',this)">Doces</button></div>
   <div class="flavor-list" id="flavor-list"></div>
+  <div class="build-order">
+    <strong id="selection-title">Monte sua pizza Grande</strong>
+    <span id="selection-help">Toque nos sabores acima para selecionar até 2 opções.</span>
+    <div class="selected-count" id="selected-count">0 sabores selecionados</div>
+    <button class="add selected-add" type="button" onclick="addSelectedPizza()">Adicionar pizza ao carrinho</button>
+  </div>
 </section>
 
 <section id="avaliacoes">
@@ -178,27 +184,56 @@ const pizzaSizes = [
 ];
 let cart=[];
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let selectedSizeIndex=0;
+let selectedFlavors=[];
+
+function selectSize(i){
+ selectedSizeIndex=i;
+ const max=i===2?4:2;
+ document.querySelectorAll('.size-box').forEach((el,index)=>el.classList.toggle('selected',index===i));
+ document.getElementById('selection-title').textContent=`Monte sua ${pizzaSizes[i].name}`;
+ document.getElementById('selection-help').textContent=`Toque nos sabores acima para selecionar até ${max} opções.`;
+ if(selectedFlavors.length>max) selectedFlavors=selectedFlavors.slice(0,max);
+ renderFlavors(currentFlavorFilter);
+ updateSelection();
+}
 function renderCards(){
  const el=document.getElementById('pizza-cards');
  const picks=[["Pizza Grande","Até 2 sabores · 8 fatias",50,"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85"],["Pizza Broto","Até 2 sabores · 4 fatias",40,"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85"],["Trem Gigante","Até 4 sabores · 24 fatias",180,"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85"]];
- el.innerHTML=picks.map((p,i)=>`<article class="card"><img src="${p[3]}" alt="${p[0]} ilustrativa" loading="lazy"><div class="card-body"><h3>${p[0]}</h3><p>${p[1]}. Escolha os sabores na próxima etapa do pedido.</p><div class="price-row"><span class="price">${money(p[2])}</span><button class="add" onclick="addPizza(${i})">Adicionar +</button></div></div></article>`).join('');
+ el.innerHTML=picks.map((p,i)=>`<article class="card"><img src="${p[3]}" alt="${p[0]} ilustrativa" loading="lazy"><div class="card-body"><h3>${p[0]}</h3><p>${p[1]}. Toque para escolher os sabores.</p><div class="price-row"><span class="price">${money(p[2])}</span><button class="add" onclick="selectSize(${i});document.getElementById('sabores').scrollIntoView({behavior:'smooth'})">Escolher sabores ↗</button></div></div></article>`).join('');
 }
+let currentFlavorFilter='all';
 function renderFlavors(filter='all'){
+ currentFlavorFilter=filter;
  const list=document.getElementById('flavor-list');
- list.innerHTML=flavors.filter(f=>filter==='all'||(filter==='sweet'?f[3]==='sweet':f[3]!=='sweet')).map(f=>`<div class="flavor ${f[3]==='sweet'?'sweet':''}"><strong>${f[0]} · ${f[1]}</strong><small>${f[2]}</small></div>`).join('');
+ list.innerHTML=flavors.filter(f=>filter==='all'||(filter==='sweet'?f[3]==='sweet':f[3]!=='sweet')).map(f=>{
+   const chosen=selectedFlavors.includes(f[1]);
+   return `<div class="flavor ${f[3]==='sweet'?'sweet':''} ${chosen?'selected':''}" role="button" tabindex="0" aria-pressed="${chosen}" onclick="toggleFlavor('${f[1].replace(/'/g,"\\'")}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlavor('${f[1].replace(/'/g,"\\'")}')}"><strong>${f[0]} · ${f[1]}</strong><small>${f[2]}</small></div>`;
+ }).join('');
+}
+function toggleFlavor(name){
+ const max=selectedSizeIndex===2?4:2;
+ if(selectedFlavors.includes(name)) selectedFlavors=selectedFlavors.filter(x=>x!==name);
+ else{
+   if(selectedFlavors.length>=max){showToast(`Esse tamanho aceita até ${max} sabores.`);return}
+   selectedFlavors.push(name);
+ }
+ renderFlavors(currentFlavorFilter);
+ updateSelection();
 }
 function filterFlavors(f,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderFlavors(f)}
-function addPizza(i){
- const p=pizzaSizes[i];
- const max=i===2?4:2;
- const available=flavors.filter(f=>f[3]!=='sweet').map(f=>f[1]);
- let choices=prompt(`Qual(is) sabor(es) deseja na ${p.name}?\nDigite até ${max} sabor(es), separados por vírgula.\n\nExemplos: Calabresa, Mussarela`);
- if(choices===null)return;
- choices=choices.split(',').map(x=>x.trim()).filter(Boolean);
- if(!choices.length){showToast('Digite pelo menos um sabor.');return}
- if(choices.length>max){showToast(`Esse tamanho aceita até ${max} sabor(es).`);return}
- cart.push({id:Date.now()+Math.random(),name:p.name,detail:choices.join(' / '),price:p.price,qty:1});
+function updateSelection(){
+ const count=selectedFlavors.length;
+ document.getElementById('selected-count').textContent=`${count} ${count===1?'sabor selecionado':'sabores selecionados'}`;
+}
+function addSelectedPizza(){
+ if(!selectedFlavors.length){showToast('Toque em pelo menos um sabor para selecionar.');return}
+ const p=pizzaSizes[selectedSizeIndex];
+ cart.push({id:Date.now()+Math.random(),name:p.name,detail:selectedFlavors.join(' / '),price:p.price,qty:1});
  updateCart();showToast('Pizza adicionada ao carrinho!');
+ selectedFlavors=[];
+ renderFlavors(currentFlavorFilter);updateSelection();
+ openCart();
 }
 function updateCart(){
  document.getElementById('cart-count').textContent=cart.reduce((a,x)=>a+x.qty,0);
@@ -220,7 +255,7 @@ function checkout(){
  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 let toastTimer;function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
-renderCards();renderFlavors();updateCart();
+renderCards();renderFlavors();updateCart();updateSelection();
 </script>
 </body>
   </html>
