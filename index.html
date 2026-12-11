@@ -62,6 +62,7 @@ h2{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.08}
 .filter{border:1px solid var(--line);background:transparent;color:#cbb9a8;border-radius:999px;padding:10px 17px;font-size:.85rem;transition:.2s}
 .filter.active,.filter:hover{background:var(--orange);color:#21130d;border-color:var(--orange);font-weight:800}
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.food-card[hidden]{display:none!important}
 .food-card{background:linear-gradient(145deg,#2b1d17,#211713);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:transform .3s,border-color .3s;position:relative}
 .food-card:hover{transform:translateY(-7px);border-color:rgba(229,138,67,.5)}
 .food-image{height:205px;position:relative;overflow:hidden;background:#39251b}
@@ -237,9 +238,31 @@ $('#checkout').addEventListener('click',()=>{if(!cart.length){notify('Adicione u
 $('#contactWhatsapp').href=whatsappLink('Olá! Gostaria de conhecer o cardápio da Mr. Mister.');
 $('#floatWhatsapp').href=whatsappLink('Olá! Gostaria de fazer um pedido.');
 $('#year').textContent=new Date().getFullYear();
-document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.food-card').forEach(card=>{card.style.display=btn.dataset.filter==='todos'||card.dataset.filter===btn.dataset.filter?'':'none'})}));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+// Filtro corrigido: compara o botão com data-category de cada produto.
+const filterButtons = document.querySelectorAll('.filter');
+const foodCards = document.querySelectorAll('.food-card');
+function showCategory(category){
+  filterButtons.forEach(button=>{
+    const active = button.dataset.filter === category;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  foodCards.forEach(card=>{
+    const matches = category === 'todos' || card.dataset.category === category;
+    card.hidden = !matches;
+    if(matches) card.classList.add('visible');
+  });
+}
+filterButtons.forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.filter)));
+showCategory('todos');
+if ('IntersectionObserver' in window) {
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}
+  }),{threshold:.08,rootMargin:'0px 0px 80px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+}
 </script>
 </body>
 </html>
